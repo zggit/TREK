@@ -1,6 +1,7 @@
 // Journey Photo Book PDF — Polarsteps-inspired, magazine-density
 import { marked } from 'marked'
 import { sanitizeRichTextHtml } from '@trek/shared'
+import { pdfFontFaceCss } from './pdfFonts'
 import type { JourneyDetail, JourneyEntry, JourneyPhoto } from '../../store/journeyStore'
 
 function esc(str: string | null | undefined): string {
@@ -133,8 +134,9 @@ export async function downloadJourneyBookPDF(journey: JourneyDetail) {
 <title>${esc(journey.title)} — Journey Book</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+  ${pdfFontFaceCss(window.location.origin)}
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', -apple-system, sans-serif; color: #1A1A1A; font-size: 11pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Inter', 'Noto Sans CJK SC', -apple-system, sans-serif; color: #1A1A1A; font-size: 11pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   @page { size: A4 landscape; margin: 0; }

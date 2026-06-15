@@ -10,9 +10,24 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,ttf}'],
+        // The on-demand CJK PDF font (~11 MB) is loaded only when exporting a PDF.
+        // Exclude it from the precache manifest (it exceeds the size limit and
+        // would bloat every install); it is runtime-cached below instead.
+        globIgnores: ['**/NotoSansCJKsc-Regular.woff2'],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api/, /^\/uploads/, /^\/mcp/, /^\/oauth\//, /^\/.well-known\//],
         runtimeCaching: [
+          {
+            // Self-hosted CJK PDF font: not precached (too large), but cached on
+            // first PDF export so later/offline exports still render non-Latin text.
+            urlPattern: /\/fonts\/NotoSansCJKsc-Regular\.woff2$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pdf-fonts',
+              expiration: { maxEntries: 2, maxAgeSeconds: 365 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             // Carto map tiles (default provider)
             // maxEntries MUST stay >= MAX_TILES in src/sync/tilePrefetcher.ts

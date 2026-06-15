@@ -308,4 +308,14 @@ describe('downloadTripPDF', () => {
     // The empty-day div should appear (contains the translation key for empty day)
     expect(iframe!.srcdoc).toContain('dayplan.emptyDay')
   })
+
+  it('FE-COMP-TRIPPDF-FONT: wires the self-hosted Noto Sans CJK SC fallback so non-Latin text renders', async () => {
+    await downloadTripPDF(minimalArgs)
+    const iframe = getIframe()
+    const html = iframe!.srcdoc
+    expect(html).toContain('@font-face')
+    expect(html).toContain('Noto Sans CJK SC')
+    expect(html).toContain('/fonts/NotoSansCJKsc-Regular.woff2')
+    expect(html).toMatch(/font-family:\s*'Poppins',\s*'Noto Sans CJK SC'/)
+  })
 })

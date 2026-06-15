@@ -147,6 +147,15 @@ describe('downloadJourneyBookPDF', () => {
     expect(html).toContain('The End');
   });
 
+  it('FE-COMP-JOURNEYPDF-FONT: embeds the self-hosted Noto Sans CJK SC fallback so non-Latin text renders', async () => {
+    await downloadJourneyBookPDF(buildJourney());
+    const html = getIframe()!.srcdoc;
+    expect(html).toContain('@font-face');
+    expect(html).toContain('Noto Sans CJK SC');
+    expect(html).toContain('/fonts/NotoSansCJKsc-Regular.woff2');
+    expect(html).toMatch(/font-family:\s*'Inter',\s*'Noto Sans CJK SC'/);
+  });
+
   it('FE-COMP-JOURNEYPDF-007: sanitises HTML injected via an entry story and keeps the iframe script-free', async () => {
     const journey = buildJourney();
     journey.entries[0].story = 'Hello <script>alert(1)</script> <img src=x onerror="alert(2)"> world';

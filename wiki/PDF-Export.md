@@ -43,7 +43,7 @@ Every printed page carries a small "made with TREK" logo at the bottom.
 
 ### Font
 
-Poppins, loaded from Google Fonts at render time.
+Poppins (Latin), loaded from Google Fonts at render time. Non-Latin text — Chinese (Simplified + Traditional), Japanese, Korean, Cyrillic, Greek — falls back to **Noto Sans CJK SC**, self-hosted from `/fonts/NotoSansCJKsc-Regular.woff2` (SIL OFL 1.1), so it renders correctly and works offline.
 
 ---
 
@@ -57,7 +57,7 @@ Open a Journey entry in the Travel Journal. Click the **download icon** button i
 
 ### Format
 
-A4 landscape (`@page { size: A4 landscape; margin: 0 }`). Font: Inter, loaded from Google Fonts.
+A4 landscape (`@page { size: A4 landscape; margin: 0 }`). Font: Inter (Latin) from Google Fonts, with the self-hosted **Noto Sans CJK SC** fallback for non-Latin text (same as the Trip Plan PDF).
 
 ### Cover page
 
